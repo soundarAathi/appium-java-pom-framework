@@ -8,11 +8,13 @@ import io.cucumber.java.en.Then;
 import org.junit.jupiter.api.Assertions;
 
 public class LoginSteps {
-    private final LoginPage loginPage = new LoginPage();
-    private final HomePage homePage = new HomePage();
+    private LoginPage loginPage;
+    private HomePage homePage;
 
     @Given("the mobile application is launched")
     public void applicationIsLaunched() {
+        loginPage = new LoginPage();
+        homePage = new HomePage();
         Assertions.assertTrue(loginPage.isLoginScreenDisplayed(),
             "Login screen should be visible after app launch");
     }
